@@ -80,6 +80,19 @@ At the top level the config splits into `model` and `channel`: `model` is the mo
 
 Day to day, you just change these two `type` fields to switch between different models and channels. Each model and channel is described below, with configuration and how to run it (click to expand).
 
+#### Optional image generation with MiniMax H3
+
+To use H3 for drawing commands, set `model.minimax_image.api_key` in
+`config.json`. Choose `global` or `cn` for the key's region. The default model
+is `MiniMax-H3-Image`. Set `model.minimax_image.model` to
+`MiniMax-H3-Image-Highspeed` to use the high-speed version. Chat continues
+to use the model selected by `model.type`. Leaving the image key empty keeps
+the channel's existing drawing behavior.
+
+Send the channel's image prefix followed by a prompt, for example
+`draw a lighthouse at dusk` with the `draw` prefix. The plugin waits up to
+600 seconds for the response and submits each image request once.
+
 ### 3. Running
 
 Run the following in the project root — the default channel is the terminal:
